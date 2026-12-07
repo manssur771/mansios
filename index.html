@@ -91,6 +91,7 @@ footer{color:#646875;text-align:center;font-size:11px;padding:30px 0}
 const tg=window.Telegram?.WebApp;
 if(tg){tg.ready();tg.expand();}
 const BOT_USERNAME="MANSiOS_app_bot";
+const API_BASE="https://mansios-api.onrender.com";
 const apps=[
 {id:"sber",name:"Сбербанк",icon:"🏦",category:"Банки",description:"Информация о доступных способах использования банковского приложения.",status:"Помощь с установкой"},
 {id:"tbank",name:"Т-Банк",icon:"💛",category:"Банки",description:"Помощь с поиском официальных способов доступа к приложению.",status:"Помощь с установкой"},
@@ -139,12 +140,34 @@ document.getElementById("detailContent").innerHTML=`
 <p class="notice">MANSiOS не является владельцем или разработчиком перечисленных приложений. Доступность и способы установки зависят от правообладателя и правил Apple.</p>`;
 showPage("detail");
 }
-function requestHelp(id){
+async function requestHelp(id){
 const app=apps.find(a=>a.id===id);
-const payload={action:"installation_help",app_id:app.id,app_name:app.name};
-if(tg&&typeof tg.sendData==="function"){
-tg.sendData(JSON.stringify(payload));
-showModal("Запрос подготовлен","Запрос отправлен боту, если Mini App запущен через поддерживаемую кнопку Telegram. Для обработки заказов потребуется подключить сервер.");
+if(!app)return;
+const initData=tg?.initData||"";
+if(!initData){
+openModal("Открой MANSiOS через Telegram","Для безопасной отправки заявки открой Mini App через Telegram-бот MANSiOS, а не в обычном браузере.",()=>window.open("https://t.me/"+BOT_USERNAME,"_blank"));
+return;
+}
+const button=document.querySelector("#detailContent button.primary");
+if(button){button.disabled=true;button.textContent="Отправляем...";}
+try{
+const response=await fetch(API_BASE+"/api/request",{
+method:"POST",
+headers:{"Content-Type":"application/json","X-Telegram-Init-Data":initData},
+body:JSON.stringify({app_id:app.id})
+});
+const result=await response.json().catch(()=>({}));
+if(!response.ok)throw new Error(result.detail||"Не удалось отправить заявку. Попробуй ещё раз.");
+showModal("Заявка №"+result.order_id+" принята!","Мы получили запрос на помощь с приложением «"+app.name+"». Статус: новая. Специалист свяжется с тобой в Telegram.",null);
+document.getElementById("modalAction").textContent="Понятно";
+document.getElementById("modalAction").onclick=closeModal;
+}catch(error){
+showModal("Не удалось отправить заявку",error.message||"Проверь интернет-соединение и попробуй ещё раз.");
+document.getElementById("modalAction").textContent="Повторить";
+document.getElementById("modalAction").onclick=()=>{closeModal();requestHelp(id);};
+}finally{
+if(button){button.disabled=false;button.textContent="Запросить помощь";}
+}
 }else{
 openModal("Как получить помощь","Открой Telegram-бот MANSiOS и отправь название приложения: "+app.name,()=>window.open("https://t.me/"+BOT_USERNAME+"?start=help_"+id,"_blank"));
 }
