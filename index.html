@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <title>MANSiOS — приложения для iPhone</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 18px;
+      background: #101114;
+      color: white;
+      font-family: -apple-system, sans-serif;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+    .logo { font-size: 27px; font-weight: 800; }
+    .tag { color: #999; font-size: 12px; }
+    h1 { font-size: 27px; }
+    .search {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid #333;
+      border-radius: 14px;
+      background: #202126;
+      color: white;
+      font-size: 16px;
+      margin-bottom: 25px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .app {
+      background: #202126;
+      border-radius: 18px;
+      padding: 17px;
+    }
+    .app-icon {
+      font-size: 38px;
+      margin-bottom: 12px;
+    }
+    .app h3 { margin: 5px 0; }
+    .app p { color: #aaa; font-size: 12px; }
+    button {
+      width: 100%;
+      padding: 11px;
+      border: 0;
+      border-radius: 10px;
+      background: #3478f6;
+      color: white;
+      font-weight: 600;
+    }
+    footer {
+      color: #777;
+      text-align: center;
+      margin-top: 35px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">MANSiOS.</div>
+    <div class="tag">APP STORE</div>
+  </header>
+
+  <h1>Приложения для iPhone</h1>
+  <p class="tag">Каталог и помощь с установкой</p>
+
+  <input class="search" id="search"
+    placeholder="Поиск приложений...">
+
+  <h2>Популярное</h2>
+
+  <div class="grid" id="catalog">
+    <div class="app">
+      <div class="app-icon">🏦</div>
+      <h3>Сбербанк</h3>
+      <p>Официальная информация и помощь</p>
+      <button onclick="showInfo('Сбербанк')">Подробнее</button>
+    </div>
+
+    <div class="app">
+      <div class="app-icon">💛</div>
+      <h3>Т-Банк</h3>
+      <p>Официальная информация и помощь</p>
+      <button onclick="showInfo('Т-Банк')">Подробнее</button>
+    </div>
+
+    <div class="app">
+      <div class="app-icon">🔴</div>
+      <h3>Альфа-Банк</h3>
+      <p>Официальная информация и помощь</p>
+      <button onclick="showInfo('Альфа-Банк')">Подробнее</button>
+    </div>
+
+    <div class="app">
+      <div class="app-icon">📱</div>
+      <h3>Другие приложения</h3>
+      <p>Каталог приложений</p>
+      <button onclick="showInfo('Другие приложения')">Подробнее</button>
+    </div>
+  </div>
+
+  <footer>MANSiOS © 2026</footer>
+
+  <script>
+    function showInfo(name) {
+      alert(name + ': раздел находится в разработке.');
+    }
+
+    document.getElementById('search').addEventListener(
+      'input', function() {
+        const query = this.value.toLowerCase();
+        document.querySelectorAll('.app').forEach(app => {
+          app.style.display = app.innerText.toLowerCase()
+            .includes(query) ? '' : 'none';
+        });
+      }
+    );
+  </script>
+</body>
+</html>
