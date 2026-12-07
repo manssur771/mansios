@@ -168,9 +168,6 @@ document.getElementById("modalAction").onclick=()=>{closeModal();requestHelp(id)
 }finally{
 if(button){button.disabled=false;button.textContent="Запросить помощь";}
 }
-}else{
-openModal("Как получить помощь","Открой Telegram-бот MANSiOS и отправь название приложения: "+app.name,()=>window.open("https://t.me/"+BOT_USERNAME+"?start=help_"+id,"_blank"));
-}
 }
 function openSupport(){
 openModal("Поддержка MANSiOS","Свяжись с нами через Telegram-бота. Мы поможем разобраться с приложением и настройкой iPhone.",()=>window.open("https://t.me/"+BOT_USERNAME+"?start=support","_blank"));
