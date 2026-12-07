@@ -1,132 +1,174 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101114">
-  <title>MANSiOS — приложения для iPhone</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 24px 18px;
-      background: #101114;
-      color: white;
-      font-family: -apple-system, sans-serif;
-    }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 32px;
-    }
-    .logo { font-size: 27px; font-weight: 800; }
-    .tag { color: #999; font-size: 12px; }
-    h1 { font-size: 27px; }
-    .search {
-      width: 100%;
-      padding: 15px;
-      border: 1px solid #333;
-      border-radius: 14px;
-      background: #202126;
-      color: white;
-      font-size: 16px;
-      margin-bottom: 25px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-    .app {
-      background: #202126;
-      border-radius: 18px;
-      padding: 17px;
-    }
-    .app-icon {
-      font-size: 38px;
-      margin-bottom: 12px;
-    }
-    .app h3 { margin: 5px 0; }
-    .app p { color: #aaa; font-size: 12px; }
-    button {
-      width: 100%;
-      padding: 11px;
-      border: 0;
-      border-radius: 10px;
-      background: #3478f6;
-      color: white;
-      font-weight: 600;
-    }
-    footer {
-      color: #777;
-      text-align: center;
-      margin-top: 35px;
-      font-size: 12px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#090a0d">
+<title>MANSiOS — приложения для iPhone</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#090a0d;--card:#17191f;--card2:#20232b;--text:#f7f7fa;--muted:#9295a0;--blue:#3984ff;--border:#292c35}
+*{box-sizing:border-box}
+body{margin:0;padding:0 0 100px;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input{font:inherit}button{cursor:pointer}
+.container{padding:20px 18px;max-width:650px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0 25px}
+.logo{font-size:27px;font-weight:850;letter-spacing:-1px}.logo span{color:var(--blue)}
+.profile{width:42px;height:42px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-size:19px;border:1px solid var(--border)}
+.hero{padding:18px 0 25px}.eyebrow{color:var(--blue);font-size:12px;font-weight:750;letter-spacing:1.5px}
+.hero h1{font-size:34px;line-height:1.12;letter-spacing:-1.3px;margin:12px 0}
+.hero p{color:var(--muted);font-size:15px;line-height:1.5}
+.search-wrap{position:relative;margin:15px 0 28px}.search-wrap span{position:absolute;left:15px;top:14px;font-size:19px}
+.search{width:100%;padding:15px 15px 15px 45px;border:1px solid var(--border);border-radius:15px;background:var(--card);color:white;outline:none}
+.search:focus{border-color:var(--blue)}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:28px 0 15px}
+.section-head h2{font-size:21px;margin:0}.section-head small{color:var(--blue)}
+.categories{display:flex;gap:9px;overflow-x:auto;padding-bottom:7px;scrollbar-width:none}
+.categories::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;padding:10px 16px;border-radius:30px;background:var(--card);border:1px solid var(--border);color:#c4c6ce;font-size:13px;font-weight:600}
+.chip.active{background:var(--blue);color:white;border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.app{background:var(--card);border:1px solid var(--border);border-radius:19px;padding:15px;min-width:0;position:relative}
+.app-icon{width:57px;height:57px;border-radius:16px;display:grid;place-items:center;font-size:29px;margin-bottom:13px;background:var(--card2)}
+.app h3{font-size:16px;margin:0 0 7px}.app p{color:var(--muted);font-size:12px;line-height:1.45;min-height:35px;margin:0 0 13px}
+.app-actions{display:flex;gap:7px}
+.primary{background:var(--blue);color:white;border:0;border-radius:11px;padding:11px 9px;font-size:13px;font-weight:700;flex:1}
+.favorite{background:var(--card2);color:white;border:1px solid var(--border);border-radius:11px;width:40px}
+.favorite.selected{color:#ff647c}
+.tag{display:inline-block;color:#91baff;font-size:10px;background:#1a2a46;border-radius:6px;padding:4px 7px;margin-bottom:8px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:35px 10px}
+.promo{margin-top:27px;padding:19px;border:1px solid #263d62;border-radius:19px;background:linear-gradient(140deg,#142440,#11151f)}
+.promo h3{margin:0 0 8px;font-size:19px}.promo p{color:#b4bdcc;font-size:13px;line-height:1.5}.promo button{width:100%;padding:13px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:rgba(15,16,21,.96);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:12px 5px calc(12px + env(safe-area-inset-bottom));z-index:10;backdrop-filter:blur(15px)}
+.nav{border:0;background:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;min-width:55px}
+.nav span{font-size:21px}.nav.active{color:var(--blue)}
+.page{display:none}.page.active{display:block}
+.back{background:var(--card2);border:1px solid var(--border);color:white;padding:11px 16px;border-radius:12px;margin-bottom:20px}
+.detail-icon{width:85px;height:85px;border-radius:23px;display:grid;place-items:center;font-size:43px;background:var(--card2);margin:10px 0 18px}
+.detail h1{font-size:28px;margin:0 0 8px}.detail p{color:var(--muted);line-height:1.6;font-size:14px}
+.detail-box{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:15px;margin:18px 0}
+.detail-box p{margin:7px 0}.wide{width:100%;padding:15px;font-size:15px}
+.notice{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}
+.modal-bg{display:none;position:fixed;inset:0;background:#000b;z-index:30;align-items:flex-end;justify-content:center}
+.modal-bg.open{display:flex}
+.modal{width:100%;max-width:600px;background:#191b22;border-radius:23px 23px 0 0;padding:25px 20px;padding-bottom:calc(25px + env(safe-area-inset-bottom))}
+.modal h2{margin-top:0}.modal p{color:var(--muted);font-size:14px;line-height:1.5}
+.modal button{width:100%;padding:14px;margin-top:10px}
+.secondary{background:var(--card2);color:white;border:1px solid var(--border);border-radius:12px}
+footer{color:#646875;text-align:center;font-size:11px;padding:30px 0}
+</style>
 </head>
 <body>
-  <header>
-    <div class="logo">MANSiOS.</div>
-    <div class="tag">APP STORE</div>
-  </header>
+<div class="container">
+<header><div class="logo">MANSiOS<span>.</span></div><div class="profile">M</div></header>
 
-  <h1>Приложения для iPhone</h1>
-  <p class="tag">Каталог и помощь с установкой</p>
-
-  <input class="search" id="search"
-    placeholder="Поиск приложений...">
-
-  <h2>Популярное</h2>
-
-  <div class="grid" id="catalog">
-    <div class="app">
-      <div class="app-icon">🏦</div>
-      <h3>Сбербанк</h3>
-      <p>Официальная информация и помощь</p>
-      <button onclick="showInfo('Сбербанк')">Подробнее</button>
-    </div>
-
-    <div class="app">
-      <div class="app-icon">💛</div>
-      <h3>Т-Банк</h3>
-      <p>Официальная информация и помощь</p>
-      <button onclick="showInfo('Т-Банк')">Подробнее</button>
-    </div>
-
-    <div class="app">
-      <div class="app-icon">🔴</div>
-      <h3>Альфа-Банк</h3>
-      <p>Официальная информация и помощь</p>
-      <button onclick="showInfo('Альфа-Банк')">Подробнее</button>
-    </div>
-
-    <div class="app">
-      <div class="app-icon">📱</div>
-      <h3>Другие приложения</h3>
-      <p>Каталог приложений</p>
-      <button onclick="showInfo('Другие приложения')">Подробнее</button>
-    </div>
+<section id="home" class="page active">
+  <div class="hero"><div class="eyebrow">APPLE EXPERIENCE</div><h1>Всё необходимое<br>для твоего iPhone.</h1><p>Каталог приложений, помощь с установкой и настройкой.</p></div>
+  <div class="search-wrap"><span>⌕</span><input class="search" id="search" placeholder="Найти приложение..."></div>
+  <div class="section-head"><h2>Категории</h2></div>
+  <div class="categories" id="categories">
+    <button class="chip active" data-cat="Все">Все</button><button class="chip" data-cat="Банки">Банки</button><button class="chip" data-cat="Государственные">Государственные</button><button class="chip" data-cat="Полезные">Полезные</button><button class="chip" data-cat="Другие">Другие</button>
   </div>
+  <div class="section-head"><h2>Популярные</h2><small>MANSiOS</small></div>
+  <div class="grid" id="catalog"></div>
+  <div class="promo"><div class="eyebrow">MANSiOS SUPPORT</div><h3>Нужна помощь?</h3><p>Поможем подобрать доступный способ установки и разобраться с настройкой iPhone.</p><button class="primary" onclick="openSupport()">Связаться с поддержкой</button></div>
+  <footer>MANSiOS © 2026 · Все права защищены</footer>
+</section>
 
-  <footer>MANSiOS © 2026</footer>
+<section id="favorites" class="page"><div class="section-head"><h2>Избранное</h2></div><div class="grid" id="favoriteList"></div></section>
+<section id="orders" class="page"><div class="section-head"><h2>Мои обращения</h2></div><div class="detail-box"><h3>История обращений</h3><p>Здесь будут отображаться твои запросы на помощь с приложениями.</p><p>Для начала выбери приложение в каталоге.</p></div></section>
+<section id="profile" class="page"><div class="section-head"><h2>Профиль</h2></div><div class="detail-box"><div class="detail-icon">👤</div><h3>Пользователь MANSiOS</h3><p>Личный кабинет клиента.</p></div><button class="primary wide" onclick="openSupport()">Поддержка</button><p class="notice">Пока это демонстрационный профиль. История заказов и данные аккаунта появятся после подключения сервера.</p></section>
+<section id="detail" class="page"><button class="back" onclick="showPage('home')">← Назад в каталог</button><div class="detail" id="detailContent"></div></section>
+</div>
 
-  <script>
-    function showInfo(name) {
-      alert(name + ': раздел находится в разработке.');
-    }
+<nav class="bottom">
+<button class="nav active" data-page="home"><span>⌂</span>Главная</button><button class="nav" data-page="favorites"><span>♡</span>Избранное</button><button class="nav" data-page="orders"><span>▤</span>Обращения</button><button class="nav" data-page="profile"><span>◉</span>Профиль</button>
+</nav>
 
-    document.getElementById('search').addEventListener(
-      'input', function() {
-        const query = this.value.toLowerCase();
-        document.querySelectorAll('.app').forEach(app => {
-          app.style.display = app.innerText.toLowerCase()
-            .includes(query) ? '' : 'none';
-        });
-      }
-    );
-  </script>
+<div class="modal-bg" id="modal"><div class="modal"><h2 id="modalTitle">MANSiOS</h2><p id="modalText"></p><button class="primary" id="modalAction">Продолжить</button><button class="secondary" onclick="closeModal()">Закрыть</button></div></div>
+
+<script>
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();}
+const BOT_USERNAME="MANSiOS_app_bot";
+const apps=[
+{id:"sber",name:"Сбербанк",icon:"🏦",category:"Банки",description:"Информация о доступных способах использования банковского приложения.",status:"Помощь с установкой"},
+{id:"tbank",name:"Т-Банк",icon:"💛",category:"Банки",description:"Помощь с поиском официальных способов доступа к приложению.",status:"Помощь с установкой"},
+{id:"alfa",name:"Альфа-Банк",icon:"🔴",category:"Банки",description:"Информация о приложении и доступных способах установки.",status:"Помощь с установкой"},
+{id:"gosuslugi",name:"Госуслуги",icon:"🇷🇺",category:"Государственные",description:"Официальное государственное приложение и информация о доступе.",status:"Официальные источники"},
+{id:"vk",name:"ВКонтакте",icon:"💙",category:"Полезные",description:"Социальная сеть и способы установки на iPhone.",status:"Официальные источники"},
+{id:"telegram",name:"Telegram",icon:"✈️",category:"Полезные",description:"Мессенджер и помощь с настройкой.",status:"Официальные источники"},
+{id:"other",name:"Другие приложения",icon:"📱",category:"Другие",description:"Не нашёл нужное приложение? Отправь запрос специалисту.",status:"Запрос специалисту"}
+];
+let selectedCategory="Все";
+let favorites=new Set();
+function appCard(app){
+const fav=favorites.has(app.id);
+return `<article class="app"><div class="app-icon">${app.icon}</div><div class="tag">${app.category}</div><h3>${app.name}</h3><p>${app.description}</p><div class="app-actions"><button class="primary" onclick="openDetail('${app.id}')">Подробнее</button><button class="favorite ${fav?'selected':''}" onclick="toggleFavorite('${app.id}')">${fav?'♥':'♡'}</button></div></article>`;
+}
+function renderCatalog(){
+const query=document.getElementById("search").value.toLowerCase();
+const filtered=apps.filter(app=>(selectedCategory==="Все"||app.category===selectedCategory)&&(app.name.toLowerCase().includes(query)||app.description.toLowerCase().includes(query)));
+document.getElementById("catalog").innerHTML=filtered.length?filtered.map(appCard).join(""):'<div class="empty">Ничего не найдено</div>';
+}
+function renderFavorites(){
+const list=apps.filter(a=>favorites.has(a.id));
+document.getElementById("favoriteList").innerHTML=list.length?list.map(appCard).join(""):'<div class="empty">Здесь пока нет избранных приложений</div>';
+}
+function toggleFavorite(id){if(favorites.has(id))favorites.delete(id);else favorites.add(id);renderCatalog();renderFavorites();}
+function showPage(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.page===id));
+if(id==="favorites")renderFavorites();
+window.scrollTo(0,0);
+}
+document.querySelectorAll(".nav").forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.page)));
+document.querySelectorAll(".chip").forEach(btn=>btn.addEventListener("click",()=>{
+selectedCategory=btn.dataset.cat;
+document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("active",c===btn));
+renderCatalog();
+}));
+document.getElementById("search").addEventListener("input",renderCatalog);
+function openDetail(id){
+const app=apps.find(a=>a.id===id);if(!app)return;
+document.getElementById("detailContent").innerHTML=`
+<div class="detail-icon">${app.icon}</div><div class="tag">${app.category}</div><h1>${app.name}</h1><p>${app.description}</p>
+<div class="detail-box"><h3>Информация</h3><p>Категория: ${app.category}</p><p>Услуга: ${app.status}</p><p>Способ установки проверяется индивидуально.</p></div>
+<button class="primary wide" onclick="requestHelp('${app.id}')">Запросить помощь</button>
+<p class="notice">MANSiOS не является владельцем или разработчиком перечисленных приложений. Доступность и способы установки зависят от правообладателя и правил Apple.</p>`;
+showPage("detail");
+}
+function requestHelp(id){
+const app=apps.find(a=>a.id===id);
+const payload={action:"installation_help",app_id:app.id,app_name:app.name};
+if(tg&&typeof tg.sendData==="function"){
+tg.sendData(JSON.stringify(payload));
+showModal("Запрос подготовлен","Запрос отправлен боту, если Mini App запущен через поддерживаемую кнопку Telegram. Для обработки заказов потребуется подключить сервер.");
+}else{
+openModal("Как получить помощь","Открой Telegram-бот MANSiOS и отправь название приложения: "+app.name,()=>window.open("https://t.me/"+BOT_USERNAME+"?start=help_"+id,"_blank"));
+}
+}
+function openSupport(){
+openModal("Поддержка MANSiOS","Свяжись с нами через Telegram-бота. Мы поможем разобраться с приложением и настройкой iPhone.",()=>window.open("https://t.me/"+BOT_USERNAME+"?start=support","_blank"));
+}
+function openModal(title,text,action){
+document.getElementById("modalTitle").textContent=title;
+document.getElementById("modalText").textContent=text;
+const btn=document.getElementById("modalAction");btn.textContent="Открыть Telegram";
+btn.onclick=()=>{closeModal();action();};
+document.getElementById("modal").classList.add("open");
+}
+function showModal(title,text){
+document.getElementById("modalTitle").textContent=title;
+document.getElementById("modalText").textContent=text;
+document.getElementById("modalAction").textContent="Понятно";
+document.getElementById("modalAction").onclick=closeModal;
+document.getElementById("modal").classList.add("open");
+}
+function closeModal(){document.getElementById("modal").classList.remove("open");}
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal();});
+renderCatalog();
+</script>
 </body>
 </html>
